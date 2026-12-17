@@ -1,0 +1,49 @@
+https://aiengineeringfromscratch.com/learn/deep-learning-core/the-perceptron
+
+The Perceptron:
+
+perceptron- takes n inputs, multiply by weights, add a bias, and make a binary decision,
+then adjust, and that's it.
+
+weighted sum + bias >= 0, output is 1, else it's 0
+which is linear classification,the weights and bias define a line that splits into two spaces
+
+  x2
+  ┤
+  │  Class 1        /
+  │    (0)          /
+  │                /
+  │               / w1·x1 + w2·x2 + b = 0
+  │              /
+  │             /     Class 2
+  │            /        (1)
+  ┼───────────/──────────── x1
+
+the perceptron learning rule is:
+For each training example (x, y_true):
+    y_pred = predict(x)
+    error = y_true - y_pred
+
+    For each weight:
+        w_i = w_i + learning_rate * error * x_i
+    bias = bias + learning_rate * error
+
+learning rate controls how big each adjustment is.
+
+The XOR Problem:
+Cannot seperate [1,0] or [0,1] or [0,0]
+
+AND (separable):        XOR (not separable):
+
+  x2                      x2
+  1 ┤  0     1            1 ┤  1     0
+    │     /                 │
+  0 ┤  0 / 0              0 ┤  0     1
+    ┼──/──────── x1         ┼──────────── x1
+       line works!          no single line works!
+
+
+The fix: stack the perceptrons into layers. combine two linear decisions into one nonlinear one.
+
+
+
